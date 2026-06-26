@@ -1,0 +1,58 @@
+@charset "utf-8";
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.curse {
+  background-color: purple;
+}
+
+.container {
+  min-width: 600px;
+  margin: 10px auto;
+}
+
+header {
+  background-color: pink;
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+
+section {
+  background-color: aqua;
+  margin: 6px 0;
+  display: flex;
+  gap: 5px;
+}
+
+section input {
+  flex: 1;
+}
+
+ul {
+
+  margin: 6px 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  background-color: green;
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  gap: 6px;
+}
+
+li+li {
+  margin-top: 3px;
+}
+
+ul li span {
+  flex: 1;
+}

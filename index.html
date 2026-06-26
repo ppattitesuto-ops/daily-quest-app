@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>daily quest</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- 1. ステータス表示エリア（JSから数字を書き換えるために id を付与） -->
+    <header>
+      <div>現在のレベル: <span id="current-level">1</span></div>
+      <div>現在のXP: <span id="current-xp">0</span> / 次のレベルまで: <span id="needed-xp">100</span> XP</div>
+      <!-- サボったテスト用のボタン（ゴミ箱アイコンを流用、または後で調整） -->
+      <button id="penalty-trigger" title="サボったテスト">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </header>
+    <!-- 2. クエスト追加エリア（入力フォーム） -->
+    <section class="quest-form">
+      <input type="text" id="quest-input" placeholder="新クエストを入力...">
+      <select id="difficulty-select">
+        <option value="1">難易度1 (10XP)</option>
+        <option value="2">難易度2 (30XP)</option>
+        <option value="3">難易度3 (50XP)</option>
+      </select>
+      <button id="add-btn">
+        <span class="material-symbols-outlined">add</span>
+      </button>
+    </section>
+    <!-- 3. クエスト一覧エリア（最初は空っぽ。JSで動的に <li> を追加する） -->
+    <ul id="quest-list">
+      <!-- 
+        JSによって、ここに以下のようなHTMLが自動で追加されるイメージ：
+        <li>
+          <label>
+            <input type="checkbox">
+            <span>プログラミング学習3時間以上</span>
+          </label>
+          <button>x</button>
+        </li>
+      -->
+    </ul>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
