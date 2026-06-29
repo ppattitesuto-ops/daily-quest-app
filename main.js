@@ -4,7 +4,7 @@
   // 1. 変数の保持(localStorage)
   let level = Number(localStorage.getItem('level')) || 1;
   let xp = Number(localStorage.getItem('xp')) || 0;
-  let quests = JSON.parse(localStorage.getItem('quests')) || [];
+  const quests = JSON.parse(localStorage.getItem('quests')) || [];
   let curseUntil = Number(localStorage.getItem('curseUntil')) || 0;
   let lastCheckedDate = localStorage.getItem('lastCheckedDate') || '';
 
@@ -125,15 +125,18 @@
     label.appendChild(span);
     const btn = document.createElement('button');
     btn.textContent = 'x';
-    // エラーのげんいんとなるため後で、findIndex()を使って堅牢にする
     btn.addEventListener('click', () => {
       if (!confirm('Sure?')) {
         return;
       }
       li.remove();
-      quests = quests.filter((item) => {
-        return item.id !== quest.id
+      const index = quests.findIndex((item) => {
+        return item.id === quest.id;
       });
+
+      if (index !== -1) {
+        quests.splice(index, 1);
+      }
       localSet();
     });
     const li = document.createElement('li');
@@ -182,20 +185,20 @@
 
 
 
+// 1:削除ボタンが押されたら、まず quests 配列の中から findIndex() を使って、item.id と quest.id が一致するタスクの 【index】 を探して変数（例: index）に保存する。
+// もし見つかった 【index】 が -1（存在しないという意味の数字）ではなかった場合、splice() を使って、配列の index 番目から 【1】個だけ 要素を削除する。
+// 最後に、中身が書き換わった quests 配列を localSet() でローカルストレージに保存する。
+
 
 
 // ①さぼったという判定の処理；アプリを開くたびにその開いた時の時間を保持しておく。二回目以降にアプリを開いた時には今回の保持した時間から前回の保持した時間を引いてその時間が２４時間を超えていたら呪いを発動する。
-
 // ②呪いが発動した時点で、その時の時間を保持する。そして、そこから１週間(175時間)の間は常に画面を呪いの状態だとわかるようにCCSでクラスを作る。つまり、呪いが発動した時点の時間とその時間から175時間先の時間を保持して起き、アプリを開くたびに開いた時の時間から呪いが発動した時点の時間を引いてその時間が１７５時間過ぎた時間よりも大きくなるまでは呪いを続けて、超えたなら状態を戻す。
-
 // ③上で書いた処理を強制的に再現できるようにして、ボタンを押した瞬間にアラートも出るようにする。
 
 
 
 // ①最初に保持する変数；current-levelとcurrent-xp。あと、更新されたとしてもそれまでの変更内容を保持できるようにローカルストレージにtodoリストの内容も保持しておく必要がある。
 // ※保持する変数（状態）の追加あなたが挙げた level, xp に加えて、「サボりの呪いがかかっているかどうかのフラグ（true / false）」と、「呪いが解ける日時」も変数として保持する必要があります。
-
 // ②追加ボタンがクリックされた時の手順；quest-inputの内容とdifficulty-selectの難易度が適用されたli要素がul要素の中に追加されていく。→その内容をローカルストレージにオブジェクトとして保存json形式で→quest-inputのtext-contentを''にする→focus()でフォーカスを当てておく
-
 // ③チェックボックスが押されてクエストがクリアされたとき；経験値はタスクに設定された難易度のXPの数だけ値を足す。もし次のレベルまでに必要なXP以上の値になっていたらレベルを１上げて、現在の経験値を更新する。あふれていたらその分の値も現在の経験値にたす。
 // ※レベルアップ時の「溢れた経験値」の処理例えば、「残り10XPでレベルアップ」の時に「50XP（難易度3）」を獲得した場合。新しいXPは 0 + 40 = 40XP になり、次の必要XPは レベル×100 に跳ね上がります。この一連の計算を関数（命令のまとまり）として独立させるとコードが綺麗になります。
