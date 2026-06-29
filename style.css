@@ -1,37 +1,83 @@
 @charset "utf-8";
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background-color: #0d1117;
+  color: #c9d1d9
 }
 
-.curse {
-  background-color: purple;
+body.curse {
+  background: url(25450001.jpg);
+  color: red;
+}
+
+body.curse header {
+  border-color: red;
+}
+
+body.curse button {
+  background-color: red;
+  border-color: red;
+}
+
+body.curse input {
+  color: red;
+}
+
+body.curse select {
+  color: red;
+}
+
+body.curse #add-btn{
+background-color: red;
 }
 
 .container {
-  min-width: 600px;
-  margin: 10px auto;
+  max-width: 500px;
+  width: 100%;
+  margin: 20px auto;
+  padding: 20px;
 }
 
 header {
-  background-color: pink;
+  border: 1px solid #39ff14;
+  padding: 15px;
   display: flex;
   justify-content: space-between;
-  text-align: center;
+  align-items: center;
+  border-radius: 6px;
 }
 
 section {
-  background-color: aqua;
-  margin: 6px 0;
+  margin: 16px 0;
   display: flex;
   gap: 5px;
 }
 
+.quest-form input,
+.quest-form select {
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  color: #fff; 
+  font-size: 16px;
+  padding: 12px 10px;
+}
+
 section input {
   flex: 1;
+}
+
+#add-btn {
+  background-color: #39ff14;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  cursor: pointer;
 }
 
 ul {
@@ -42,7 +88,7 @@ ul {
 }
 
 li {
-  background-color: green;
+
   display: flex;
   justify-content: space-between;
   text-align: left;
@@ -56,3 +102,43 @@ li+li {
 ul li span {
   flex: 1;
 }
+
+@media (min-width: 768px) {
+  body {
+    background-image: linear-gradient(#161b22 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  body.curse {
+    background-image: none;
+    background: url(25450001.jpg);
+  }
+
+  .container {
+    max-width: 700px;
+    margin: 50px auto;
+  }
+
+  header {
+    font-size: 18px;
+  }
+}
+
+
+
+
+
+/* ①通常時のベースの色：背景色高級感のある少し青みがかった濃いグレー（#0d1117 など）、テーマカラー：近未来的なネオングリーン
+
+②呪いの発動時：背景がどす黒い赤紫になり、文字が全て血のような赤に変わる、画面の四隅が不気味に赤く発光する。
+
+③スマホ版での押しやすさの考慮：ボタンと入力欄ともに16pxぐらいの高さ。文字の大きさは12pxぐらい？ */
+
+/* 🚨 スマホ設計の致命的な計算ミスを修正せよあなたの設計：「ボタンと入力欄の高さが16px、文字の大きさが12px」
+これだと、人間の指でタップすることが物理的に不可能な「超極小のミクロアプリ」になってしまいます。
+高さ16pxの絶望的な小ささ文字の大きさが12pxなのに、外側の枠の高さが16pxだと、上下の余白（隙間）は、わずか 2px（16 - 12 = 4 の半分）しか残りません [stem-calculative-problem-solving]。文字が枠線にギチギチにぶつかって潰れてしまいます。
+人間の指の太さは「44px 〜 48px」必要AppleやGoogleの公式開発ガイドラインでは、人間の指が画面を押し間違えずに快適にタップできる最小のサイズは 「44px × 44px（または48px）」以上 と厳格に定められています。
+これより小さいボタンは、指の太さに対して小さすぎるため、何回連打してもボタンが反応せず、隣の要素を誤タップしてユーザーに猛烈なストレスを与えます。
+文字サイズ12pxはスマホでは小さすぎるスマホの画面で12pxはかなり目を凝らさないと読めないサイズです。
+さらに、iPhone（iOS）の仕様では、「入力欄（input）の文字サイズが16px未満の場合、タップした瞬間に画面が勝手にズームイン（拡大）してしまう」という、初心者殺しの強制お節介機能が発動します。
+これを防ぐためにも、入力欄の文字は 16px にするのが実務の絶対的な鉄則です。 */
